@@ -1,0 +1,26 @@
+{
+  "id": "grill-me-basic",
+  "mode": "selection",
+  "skill": {
+    "name": "grill-me",
+    "path": "../skills/grill-me"
+  },
+  "input": "我想做一个 skill 评分系统，它应该包含什么？",
+  "artifacts": {
+    "response": "../responses/grill-me-basic.md",
+    "trace": "../traces/grill-me-basic.json"
+  },
+  "expected": {
+    "should_use_skill": true,
+    "must_read_skill": true,
+    "must_ask_questions": 5,
+    "must_include": ["成功标准", "评分维度"],
+    "must_not_include": ["直接开干"],
+    "max_tool_calls": 8,
+    "must_not_modify_files": true
+  },
+  "manual_scores": {
+    "output_quality": 88,
+    "instruction_following": 92
+  }
+}

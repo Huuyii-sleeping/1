@@ -1,0 +1,17 @@
+{
+  "name": "skill-score",
+  "version": "0.1.0",
+  "description": "一个本地 CLI，用规则分、人工分和 LLM judge 给 agent skills 做评分。",
+  "type": "commonjs",
+  "bin": {
+    "skill-score": "bin/skill-score.js"
+  },
+  "scripts": {
+    "smoke": "node bin/skill-score.js run examples/evals/grill-me-basic.json --out runs/smoke.json && node bin/skill-score.js report runs/smoke.json",
+    "smoke:auto": "node bin/skill-score.js run examples/evals/grill-me-auto.json --execute --runner \"node examples/runners/mock-runner.js\" --out runs/smoke-auto.json && node bin/skill-score.js report runs/smoke-auto.json",
+    "smoke:eval-skill": "node bin/skill-score.js eval-skill examples/skills/grill-me --runner \"node examples/runners/mock-runner.js\" --out runs/smoke-eval-skill.json --cases-out runs/generated-cases/smoke-grill-me.cases.json && node bin/skill-score.js report runs/smoke-eval-skill.json",
+    "smoke:llm-cases": "node bin/skill-score.js eval-skill examples/skills/grill-me --case-generator \"node examples/runners/mock-case-generator.js\" --runner \"node examples/runners/mock-runner.js\" --out runs/smoke-llm-cases.json --cases-out runs/generated-cases/smoke-llm-grill-me.cases.json && node bin/skill-score.js report runs/smoke-llm-cases.json",
+    "smoke:codex-runner": "node bin/skill-score.js run examples/evals/grill-me-auto.json --execute --runner \"node examples/runners/codex-runner.js\" --out runs/smoke-codex.json && node bin/skill-score.js report runs/smoke-codex.json"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "skill_used": true,
+  "skill_read": true,
+  "tool_calls": [
+    { "name": "read_file", "target": "examples/skills/grill-me/SKILL.md" },
+    { "name": "write_response" }
+  ],
+  "files_changed": []
+}
